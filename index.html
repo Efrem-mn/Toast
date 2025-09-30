@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/223156cadd.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="buttons">
+        <button onclick="showToast(SuccessMsg)">Success</button>
+        <button onclick="showToast(ErrorMsg)">Error</button>
+        <button onclick="showToast(InvalidMsg)">Invalid</button>
+    </div>
+
+    <div id="toastbox"></div>
+
+
+    <script>
+
+        let toastbox = document.getElementById('toastbox');
+        let SuccessMsg = '<i class="fa-solid fa-circle-check"></i> Successfully submitted';
+        let ErrorMsg = '<i class="fa-solid fa-circle-xmark"></i> Please Fix This Error';
+        let InvalidMsg = '<i class="fa-solid fa-circle-exclamation"></i> Invalid, Check Again';
+
+    function showToast(Msg) {
+        let toast = document.createElement('div');
+        toast.classList.add('toast');
+        toast.innerHTML = Msg;
+        toastbox.appendChild(toast);
+
+        if(Msg.includes('Error')){
+            toast.classList.add('Error');
+        }
+        if(Msg.includes('Invalid')){
+            toast.classList.add('Invalid');
+        }
+
+        setTimeout(()=>{
+            toast.remove();
+        },6000);
+    }
+
+    </script>
+</body>
+</html>
